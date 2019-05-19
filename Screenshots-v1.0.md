@@ -1,1 +1,1 @@
-![test](../screenshots/v1.0/server-up2date.JPG?raw=true "Server Overview")
+![Server Overview](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/server-up2date.JPG "Server Overview")
