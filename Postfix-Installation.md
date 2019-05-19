@@ -1,0 +1,174 @@
+## Install Postfix & MySQL
+```
+apt install postfix postfix-mysql mariadb-server-10.1
+```
+
+## Configure Postfix
+
+This describes the basic postfix setup needed for Betterprotect. This is not a complete configuration. Configure your postfix server to your needs and then insert the marked lines.
+
+```
+vi /etc/postfix/main.cf
+
+inet_interfaces = all
+compatibility_level=2
+mydestination = $myhostname localhost.$mydomain localhost
+myhostname = mx00.contoso.com
+myorigin = $mydomain
+
+smtpd_helo_required = yes
+strict_rfc821_envelopes = yes
+disable_vrfy_command = yes
+
+unknown_address_reject_code = 554
+unknown_hostname_reject_code = 554
+unknown_client_reject_code = 554
+
+# Mail message size 50mb
+message_size_limit=52428800
+
+#### TLS Settings ####
+tls_preempt_cipherlist = yes
+tls_ssl_options = NO_COMPRESSION
+tls_high_cipherlist=EDH+CAMELLIA:EDH+aRSA:EECDH+aRSA+AESGCM:EECDH+aRSA+SHA384:EECDH+aRSA+SHA256:EECDH:+CAMELLIA256:+AES256:+CAMELLIA128:+AES128:+SSLv3:!EXPORT:!aNULL:!eNULL:!LOW:!3DES:!MD5:!EXP:!PSK:!DSS:!RC4:!SEED:!ECDSA:CAMELLIA256-SHA:AES256-SHA:CAMELLIA128-SHA:AES128-SHA
+tls_random_source = dev:/dev/urandom
+tls_random_bytes = 128
+tls_daemon_random_bytes = 64
+
+#### Outgoing Connections ####
+smtp_use_tls = yes
+smtp_tls_security_level=may
+smtp_tls_CAfile=/etc/letsencrypt/live/mx00.contoso.com/fullchain.pem
+smtp_tls_cert_file=/etc/letsencrypt/live/mx00.contoso.com/cert.pem
+smtp_tls_key_file=/etc/letsencrypt/live/mx00.contoso.com/privkey.pem
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+smtp_tls_loglevel = 1
+smtp_tls_ciphers = high
+
+#### Incoming Connections ####
+smtpd_use_tls = yes
+smtpd_tls_security_level = may
+smtpd_tls_CAfile = /etc/letsencrypt/live/mx00.contoso.com/fullchain.pem
+smtpd_tls_cert_file = /etc/letsencrypt/live/mx00.contoso.com/cert.pem
+smtpd_tls_key_file = /etc/letsencrypt/live/mx00.contoso.com/privkey.pem
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
+smtpd_tls_mandatory_protocols = !SSLv2,!SSLv3
+smtpd_tls_protocols = !SSLv2,!SSLv3
+smtpd_tls_received_header = yes
+smtpd_tls_ask_ccert = yes
+smtpd_tls_loglevel = 1
+smtpd_tls_ciphers = high
+smtpd_tls_dh1024_param_file = /etc/ssl/postfix/dhparams.pem
+
+relay_domains = contoso.com
+
+# Used for Betterprotect's Recipient Feature
+relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf
+
+# Common parameters
+#soft_bounce = yes
+local_recipient_maps =
+local_transport = error:no local delivery
+transport_maps = hash:/etc/postfix/lists/transport_map.list
+smtpd_banner = mx00.contoso.com ESMTP
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+delay_warning_time = 4h
+
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+
+smtpd_helo_restrictions =       permit_mynetworks,
+                                reject_unauth_destination,
+                                reject_non_fqdn_sender,
+                                reject_non_fqdn_recipient,
+                                reject_unknown_helo_hostname,
+                                reject_unknown_recipient_domain,
+                                reject_non_fqdn_helo_hostname,
+                                reject_invalid_helo_hostname,
+                                reject_unauth_pipelining
+
+smtpd_data_restrictions =       reject_unauth_pipelining,
+                                reject_multi_recipient_bounce
+
+smtpd_client_restrictions =     permit_mynetworks,
+                                # Used for Betterprotect's Whitelist/Blacklist feature
+                                check_client_access mysql:/etc/postfix/mysql-client-access.cf,
+                                reject_invalid_hostname,
+                                reject_non_fqdn_hostname,
+                                reject_unauth_pipelining,
+                                reject_unauth_destination,
+                                reject_unknown_reverse_client_hostname,
+                                reject_rbl_client zen.spamhaus.org
+
+smtpd_sender_restrictions =     permit_mynetworks,
+                                # Used for Betterprotect's Whitelist/Blacklist feature
+                                check_sender_access mysql:/etc/postfix/mysql-sender-access.cf,
+                                reject_unauth_destination,
+                                reject_non_fqdn_sender,
+                                reject_unknown_recipient_domain,
+                                reject_unauth_pipelining,
+                                reject_unknown_sender_domain
+
+smtpd_recipient_restrictions =  permit_mynetworks
+                                reject_non_fqdn_sender,
+                                reject_unknown_sender_domain,
+                                reject_unknown_recipient_domain,
+                                reject_unauth_pipelining,
+                                reject_unauth_destination,
+                                reject_non_fqdn_recipient,
+                                reject_non_fqdn_helo_hostname,
+                                reject_invalid_helo_hostname,
+                                reject_non_fqdn_sender,
+                                reject_non_fqdn_recipient,
+                                reject_unknown_helo_hostname
+
+```
+
+**check_sender_access mysql:/etc/postfix/mysql-sender-access.cf**
+```
+user = postfix
+password = securePassword
+hosts = 127.0.0.1
+dbname = postfix
+query = select action from sender_access where payload = '%s' limit 1
+```
+
+Used for Whitelist/Blacklist entries that involve "Mail From" Addresses. Since the Mail From Address is faked most of the time, you should use client checks instead.
+
+**check_client_access mysql:/etc/postfix/mysql-client-access.cf**
+```
+user = postfix
+password = securePassword
+hosts = 127.0.0.1
+dbname = postfix
+query = select action from client_access where payload = '%s' limit 1
+```
+
+Used for Whitelist/Blacklist entries that involve the "Client" aka the delivering mailserver. You can whitelist/blacklist mailservers by source ip, hostname and network.
+
+**relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf**
+```
+user = postfix
+password = securePassword
+hosts = 127.0.0.1
+dbname = postfix
+query = select action from relay_recipients where payload = '%s' limit 1
+```
+
+Used by Postfix to determine the addresses for which email is accepted.
+
+You can learn more about Postfix configuration here: http://www.postfix.org/postconf.5.html
+
+## Configure logging
+Betterprotect requires the mailserver to store all mail logs in a mysql database. The data is then fetched and parsed on user request.
+
+```
+apt install rsyslog-mysql
+
+vi /etc/rsyslog.d/mysql.conf
+$ModLoad ommysql
+mail.* :ommysql:localhost,Syslog,username,password
+
+systemctl restart rsyslog
+```
+
