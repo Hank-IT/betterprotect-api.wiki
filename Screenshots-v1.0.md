@@ -1,7 +1,7 @@
 ### Server
-![Server Overview](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/server-up2date.JPG "Server Overview")
-
 ![Server Overview](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/server-migration-needed.JPG "Server Overview")
+
+![Server Overview](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/server-up2date.JPG "Server Overview")
 
 ![Add server](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/add-server.JPG "Add server")
 
