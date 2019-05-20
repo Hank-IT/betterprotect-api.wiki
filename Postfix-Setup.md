@@ -178,3 +178,5 @@ Coming soon.
 vi /etc/sudoers.d/betterprotect
 betterprotect ALL=(ALL) NOPASSWD: /usr/sbin/postqueue,/usr/sbin/postsuper
 ```
+
+You can continue by adding your server to Betterprotect: https://github.com/MrCrankHank/Betterprotect/wiki/Add-Postfix-to-Betterprotect
