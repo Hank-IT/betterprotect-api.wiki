@@ -25,7 +25,7 @@ Note: If you are using Debian Stretch you will have to get your php7.1 packages 
 ## Download
 ```
 cd /var/www
-wget https://github.com/MrCrankHank/Betterprotect/releases/download/v1.0/betterprotect-production-23-0d88948013d762cf9b85853eeade471c762c3778.tar.gz
+wget https://github.com/MrCrankHank/Betterprotect/releases/download/v1.0/betterprotect-production-24-6496b4e40906137da5a7395e8fcb742bee88798c.tar.gz
 ```
 
 ## Extract
