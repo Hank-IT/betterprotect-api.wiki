@@ -16,37 +16,51 @@ We use Betterprotect on Debian Stretch. It should run on any platform supporting
 This guide will assume you are using Debian Stretch. The instructions should be easily transferable to other platforms. If you encounter any problems feel free to open an <a href="https://github.com/MrCrankHank/Betterprotect/issues">issue</a>.
 
 ## Install dependencies
-Coming soon.
+```
+apt install apache2 libapache2-mod-php7.1 php7.1-curl php7.1-json php7.1-mysql php7.1-opcache php7.1-readline php7.1-gd php7.1-mbstring php7.1-xml mariadb-server-10.1 supervisor
+```
+
+Note: If you are using Debian Stretch you will have to get your php7.1 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
 
 ## Download
-Coming soon. Have to setup the build process first.
+```
+cd /var/www
+wget https://github.com/MrCrankHank/Betterprotect/releases/download/v1.0/betterprotect-production-23-0d88948013d762cf9b85853eeade471c762c3778.tar.gz
+```
 
 ## Extract
-Coming soon.
+```
+gunzip betterprotect-production-23-0d88948013d762cf9b85853eeade471c762c3778.tar.gz
+tar -xvf betterprotect-production-23-0d88948013d762cf9b85853eeade471c762c3778.tar
+```
 
 ## Create database
-Coming soon.
+```
+mysql -u root -p
+CREATE DATABASE betterprotect;
+GRANT ALL PRIVILEGES ON betterprotect.* TO 'betterprotect'@'localhost' IDENTIFIED BY 'your-secret-password-here';
+```
 
 ## Setup
 **1. Create .env file**
 ```
 cd /var/www/betterprotect
 cp .env.example .env
+vi .env
 ```
 
 **2. Adjust the follow settings to your needs:**
-* APP_URL
-* DB_HOST
-* DB_PORT
-* DB_DATABASE
-* DB_USERNAME
-* DB_PASSWORD
-* MAIL_DRIVER
-* MAIL_HOST
-* MAIL_PORT
-* MAIL_USERNAME
-* MAIL_PASSWORD
-* MAIL_ENCRYPTION
+* APP_URL (Your server URL, optional)
+* DB_HOST (Your MySQL/MariaDB host)
+* DB_PORT (Your MySQL/MariaDB port)
+* DB_DATABASE (Your MySQL/MariaDB database)
+* DB_USERNAME (Your MySQL/MariaDB user)
+* DB_PASSWORD (Your MySQL/MariaDB user password)
+* MAIL_HOST (Your mailserver, optional)
+* MAIL_PORT (Your mailserver port, optional)
+* MAIL_USERNAME (Your mailserver user, optional)
+* MAIL_PASSWORD (Your mailserver user password, optional)
+* MAIL_ENCRYPTION (Your mailserver encryption, optional)
 
 **3. Generate secrets**
 ```
@@ -109,10 +123,6 @@ php artisan jwt:secret
 
 ## Setup Supervisor
 Betterprotect uses a background worker for long running tasks. Supervisor is used to start and monitor the process.
-
-```
-apt install supervisor
-```
 
 ```
 vi /etc/supervisor/conf.d/betterprotect-worker.conf
