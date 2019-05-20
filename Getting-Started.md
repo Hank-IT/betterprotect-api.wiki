@@ -164,6 +164,6 @@ php artisan user:create
 
 ## Login using your new user :)
 
-
+You can continue by configuring your postfix: https://github.com/MrCrankHank/Betterprotect/wiki/Postfix-Setup
 
  
