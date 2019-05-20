@@ -1,6 +1,6 @@
-## Install Postfix & MySQL
+## Install packages
 ```
-apt install postfix postfix-mysql mariadb-server-10.1
+apt install postfix postfix-mysql mariadb-server-10.1 sudo rsyslog-mysql
 ```
 
 ## Configure Postfix
@@ -163,8 +163,6 @@ You can learn more about Postfix configuration here: http://www.postfix.org/post
 Betterprotect requires the mailserver to store all mail logs in a mysql database. The data is then fetched and parsed on user request.
 
 ```
-apt install rsyslog-mysql
-
 vi /etc/rsyslog.d/mysql.conf
 $ModLoad ommysql
 mail.* :ommysql:localhost,Syslog,username,password
@@ -172,3 +170,11 @@ mail.* :ommysql:localhost,Syslog,username,password
 systemctl restart rsyslog
 ```
 
+## Add user
+Coming soon.
+
+## Configure sudo
+```
+vi /etc/sudoers.d/betterprotect
+betterprotect ALL=(ALL) NOPASSWD: /usr/sbin/postqueue,/usr/sbin/postsuper
+```
