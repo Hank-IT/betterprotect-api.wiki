@@ -8,6 +8,9 @@
 ### Policy installation
 ![Policy](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/policy-installation.JPG "Policy")
 
+### Mail Log
+![Mail Log](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/mail-log.JPG "Mail Log")
+
 ### Blacklist/Whitelist
 ![Whitelist/Blacklist](https://raw.githubusercontent.com/MrCrankHank/Betterprotect/screenshots/v1.0/whitelist-blacklist.JPG "Whitelist/Blacklist")
 
