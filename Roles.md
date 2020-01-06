@@ -1,4 +1,4 @@
-The application handles permission using a Role based system of 4 static roles:
+The application handles permission using a role based permission system using static roles:
 
 # Read Only
 The user may only perform read operations for the main menu and the policy.
