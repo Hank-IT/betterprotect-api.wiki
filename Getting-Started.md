@@ -17,7 +17,7 @@ This guide will assume you are using Debian Buster. The instructions should be e
 
 ## Install dependencies
 ```
-apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql php7.3-opcache php7.3-readline php7.3-gd php7.3-mbstring php7.3-xml mariadb-server-10.1 supervisor
+apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql php7.3-opcache php7.3-readline php7.3-gd php7.3-mbstring php7.3-xml mariadb-server-core-10.3 supervisor
 ```
 
 Note: If you are using Debian Stretch you will have to get your php7.1 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
