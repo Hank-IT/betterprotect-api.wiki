@@ -1,7 +1,9 @@
 ## Install packages
 ```
-apt install postfix postfix-mysql mariadb-server-10.1 sudo rsyslog-mysql
+apt install postfix postfix-mysql mariadb-server-10.1 sudo rsyslog-mysql php7.3-cli php7.3-pdo php7.3-json
 ```
+
+The Betterprotect Policy Server needs PHP.
 
 ## Configure Postfix
 
@@ -93,7 +95,7 @@ smtpd_data_restrictions =       reject_unauth_pipelining,
 smtpd_client_restrictions =     permit_mynetworks,
                                 reject_unauth_destination,
                                 # Used for Betterprotect's Whitelist/Blacklist feature
-                                check_client_access mysql:/etc/postfix/mysql-client-access.cf,
+                                check_policy_service unix:private/betterprotect-policy-server,
                                 reject_invalid_hostname,
                                 reject_non_fqdn_hostname,
                                 reject_unauth_pipelining,
@@ -102,8 +104,6 @@ smtpd_client_restrictions =     permit_mynetworks,
 
 smtpd_sender_restrictions =     permit_mynetworks,
                                 reject_unauth_destination,
-                                # Used for Betterprotect's Whitelist/Blacklist feature
-                                check_sender_access mysql:/etc/postfix/mysql-sender-access.cf,
                                 reject_non_fqdn_sender,
                                 reject_unknown_recipient_domain,
                                 reject_unauth_pipelining,
@@ -123,28 +123,14 @@ smtpd_recipient_restrictions =  permit_mynetworks,
                                 reject_unknown_helo_hostname
 
 ```
-
-**check_sender_access mysql:/etc/postfix/mysql-sender-access.cf**
+**Betterprotect Policy Server**
 ```
-user = postfix
-password = securePassword
-hosts = 127.0.0.1
-dbname = postfix
-query = select action from sender_access where payload = '%s' limit 1
+/etc/postfix/master.cf
+betterprotect-policy-server unix -        n       n       -       0       spawn
+      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-server/app.php
 ```
 
-Used for Whitelist/Blacklist entries that involve "Mail From" Addresses. Since the Mail From Address is faked most of the time, you should use client checks instead.
-
-**check_client_access mysql:/etc/postfix/mysql-client-access.cf**
-```
-user = postfix
-password = securePassword
-hosts = 127.0.0.1
-dbname = postfix
-query = select action from client_access where payload = '%s' limit 1
-```
-
-Used for Whitelist/Blacklist entries that involve the "Client" aka the delivering mailserver. You can whitelist/blacklist mailservers by source ip, hostname and network.
+Used for Betterprotects Whitelist/Blacklist feature.
 
 **relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf**
 ```
@@ -171,7 +157,17 @@ systemctl restart rsyslog
 ```
 
 ## Add user
-Coming soon.
+```
+adduser --shell /bin/bash --disabled-password betterprotect
+```
+
+## Create Folder
+```
+mkdir /opt/betterprotect-policy-server
+chown -R betterprotect:betterproect /opt/betterprotect-policy-server
+```
+
+Used to store the Betterprotect Policy Server.
 
 ## Configure sudo
 ```
