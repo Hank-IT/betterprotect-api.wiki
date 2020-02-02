@@ -1,23 +1,23 @@
 ## Supported Operating Systems
-We use Betterprotect on Debian Stretch. It should run on any platform supporting the following:
+We use Betterprotect on Debian Buster. It should run on any platform supporting the following:
 
-* php7.1 or higher
-  * php7.1-curl
-  * php7.1-json
-  * php7.1-mysql
-  * php7.1-opcache
-  * php7.1-readline
-  * php7.1-gd
-  * php7.1-mbstring
-  * php7.1-xml
+* php7.3 or higher
+  * php7.3-curl
+  * php7.3-json
+  * php7.3-mysql
+  * php7.3-opcache
+  * php7.3-readline
+  * php7.3-gd
+  * php7.3-mbstring
+  * php7.3-xml
  * MariaDB 10.1 or higher (MySQL should work as well)
  * Apache, Nginx or IIS (with Websocket Proxy support, e.g. proxy_wstunnel)
 
-This guide will assume you are using Debian Stretch. The instructions should be easily transferable to other platforms. If you encounter any problems feel free to open an <a href="https://github.com/MrCrankHank/Betterprotect/issues">issue</a>.
+This guide will assume you are using Debian Buster. The instructions should be easily transferable to other platforms. If you encounter any problems feel free to open an <a href="https://github.com/MrCrankHank/Betterprotect/issues">issue</a>.
 
 ## Install dependencies
 ```
-apt install apache2 libapache2-mod-php7.1 php7.1-curl php7.1-json php7.1-mysql php7.1-opcache php7.1-readline php7.1-gd php7.1-mbstring php7.1-xml mariadb-server-10.1 supervisor
+apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql php7.3-opcache php7.3-readline php7.3-gd php7.3-mbstring php7.3-xml mariadb-server-10.1 supervisor
 ```
 
 Note: If you are using Debian Stretch you will have to get your php7.1 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
