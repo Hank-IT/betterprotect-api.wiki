@@ -164,7 +164,7 @@ adduser --shell /bin/bash --disabled-password betterprotect
 ## Create Folder
 ```
 mkdir /opt/betterprotect-policy-server
-chown -R betterprotect:betterproect /opt/betterprotect-policy-server
+chown -R betterprotect:betterprotect /opt/betterprotect-policy-server
 ```
 
 Used to store the Betterprotect Policy Server.
