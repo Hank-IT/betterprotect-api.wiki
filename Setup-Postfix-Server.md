@@ -3,7 +3,7 @@
 apt install postfix postfix-mysql mariadb-server sudo rsyslog-mysql php7.3-cli php7.3-pdo php7.3-json
 ```
 
-The Betterprotect Policy Server needs PHP.
+The Betterprotect Policy Service requires PHP.
 
 ## Configure Postfix
 
