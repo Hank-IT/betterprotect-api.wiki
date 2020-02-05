@@ -67,16 +67,18 @@ smtpd_tls_loglevel = 1
 smtpd_tls_ciphers = high
 smtpd_tls_dh1024_param_file = /etc/ssl/postfix/dhparams.pem
 
+# Used for Betterprotect's Relay Domains feature
 relay_domains = mysql:/etc/postfix/mysql-relay-domains.cf
 
-# Used for Betterprotect's Recipient Feature
+# Used for Betterprotect's Recipient feature
 relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf
 
 # Common parameters
-#soft_bounce = yes
+soft_bounce = no
 local_recipient_maps =
 local_transport = error:no local delivery
-transport_maps = hash:/etc/postfix/lists/transport_map.list
+# Used for Betterprotect's Transport map feature
+transport_maps = mysql:/etc/postfix/mysql-transport-maps.cf
 smtpd_banner = mx00.contoso.com ESMTP
 alias_maps = hash:/etc/aliases
 alias_database = hash:/etc/aliases
@@ -156,8 +158,17 @@ hosts = 127.0.0.1
 dbname = postfix
 query = SELECT domain from relay_domains WHERE domain = '%s' limit 1
 ```
-Used by Postfix to determine the domaisn for relay.
+Used by Postfix to determine the domains for relay.
 
+**transport_maps = mysql:/etc/postfix/mysql-transport-maps.cf**
+```
+user = postfix
+password = securePassword
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT payload from transport_maps where domain = '%s' limit 1;
+```
+Used by Postfix to determine the transport for emails.
 
 You can learn more about Postfix configuration here: http://www.postfix.org/postconf.5.html
 
