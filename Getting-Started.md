@@ -22,6 +22,11 @@ apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql p
 
 Note: If you are using Debian Stretch you will have to get your php7.1 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
 
+## Secure MySQL/MariaDB
+```
+mysql_secure_installation
+```
+
 ## Download
 ```
 cd /var/www
