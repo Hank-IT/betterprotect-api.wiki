@@ -67,7 +67,7 @@ smtpd_tls_loglevel = 1
 smtpd_tls_ciphers = high
 smtpd_tls_dh1024_param_file = /etc/ssl/postfix/dhparams.pem
 
-relay_domains = contoso.com
+relay_domains = mysql:/etc/postfix/mysql-relay-domains.cf
 
 # Used for Betterprotect's Recipient Feature
 relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf
