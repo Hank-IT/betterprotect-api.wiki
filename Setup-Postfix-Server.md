@@ -10,6 +10,15 @@ The Betterprotect Policy Service requires PHP.
 mysql_secure_installation
 ```
 
+## Create database
+```
+mysql -u root -p
+create database postfix;
+create user postfix@localhost identified by 'password';
+grant all on postfix.* to postfix@localhost;
+flush privileges;
+```
+
 ## Configure Postfix
 
 This describes the basic postfix setup needed for Betterprotect. This is not a complete configuration. Configure your postfix server to your needs and then insert the marked lines.
