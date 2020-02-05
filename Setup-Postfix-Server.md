@@ -5,6 +5,11 @@ apt install postfix postfix-mysql mariadb-server sudo rsyslog-mysql php7.3-cli p
 
 The Betterprotect Policy Service requires PHP.
 
+## Secure MySQL/MariaDB
+```
+mysql_secure_installation
+```
+
 ## Configure Postfix
 
 This describes the basic postfix setup needed for Betterprotect. This is not a complete configuration. Configure your postfix server to your needs and then insert the marked lines.
