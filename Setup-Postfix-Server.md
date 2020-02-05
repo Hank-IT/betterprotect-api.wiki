@@ -146,7 +146,18 @@ dbname = postfix
 query = select action from relay_recipients where payload = '%s' limit 1
 ```
 
-Used by Postfix to determine the addresses for which email is accepted.
+Used by Postfix to determine the addresses, for which email is accepted.
+
+**relay_domains = mysql:/etc/postfix/mysql-relay-domains.cf**
+```
+user = postfix
+password = securePassword
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT domain from relay_domains WHERE domain = '%s' limit 1
+```
+Used by Postfix to determine the domaisn for relay.
+
 
 You can learn more about Postfix configuration here: http://www.postfix.org/postconf.5.html
 
