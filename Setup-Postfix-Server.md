@@ -86,58 +86,38 @@ relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf
 soft_bounce = no
 local_recipient_maps =
 local_transport = error:no local delivery
-# Used for Betterprotect's Transport map feature
-transport_maps = mysql:/etc/postfix/mysql-transport-maps.cf
 smtpd_banner = mx00.contoso.com ESMTP
 alias_maps = hash:/etc/aliases
 alias_database = hash:/etc/aliases
 delay_warning_time = 4h
 
+# Used for Betterprotect's Transport map feature
+transport_maps = mysql:/etc/postfix/mysql-transport-maps.cf
+
 mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 
-smtpd_helo_restrictions =       permit_mynetworks,
-                                reject_unauth_destination,
-                                reject_non_fqdn_sender,
-                                reject_non_fqdn_recipient,
-                                reject_unknown_helo_hostname,
-                                reject_unknown_recipient_domain,
-                                reject_non_fqdn_helo_hostname,
-                                reject_invalid_helo_hostname,
-                                reject_unauth_pipelining
-
-smtpd_data_restrictions =       reject_unauth_pipelining,
-                                reject_multi_recipient_bounce
-
-smtpd_client_restrictions =     permit_mynetworks,
+smtpd_recipient_restrictions =  permit_mynetworks,
+                                # Prevent open relay
                                 reject_unauth_destination,
                                 # Used for Betterprotect's Whitelist/Blacklist feature
                                 check_policy_service unix:private/betterprotect-policy-server,
-                                reject_invalid_hostname,
-                                reject_non_fqdn_hostname,
-                                reject_unauth_pipelining,
+                                reject_unknown_helo_hostname,
+                                reject_non_fqdn_helo_hostname,
+                                reject_invalid_helo_hostname,
                                 reject_unknown_reverse_client_hostname,
-                                reject_rbl_client zen.spamhaus.org
-
-smtpd_sender_restrictions =     permit_mynetworks,
-                                reject_unauth_destination,
-                                reject_non_fqdn_sender,
-                                reject_unknown_recipient_domain,
-                                reject_unauth_pipelining,
-                                reject_unknown_sender_domain
-
-smtpd_recipient_restrictions =  permit_mynetworks,
-                                reject_unauth_destination,
                                 reject_non_fqdn_sender,
                                 reject_unknown_sender_domain,
                                 reject_unknown_recipient_domain,
-                                reject_unauth_pipelining,
                                 reject_non_fqdn_recipient,
-                                reject_non_fqdn_helo_hostname,
-                                reject_invalid_helo_hostname,
-                                reject_non_fqdn_sender,
-                                reject_non_fqdn_recipient,
-                                reject_unknown_helo_hostname
+                                reject_rbl_client zen.spamhaus.org,
 
+smtpd_relay_restrictions =      permit_mynetworks,
+                                # Prevent open relay
+                                reject_unauth_destination,
+
+# Prevent bulk mail software
+smtpd_data_restrictions =       reject_multi_recipient_bounce,
+                                reject_unauth_pipelining,
 ```
 **Betterprotect Policy Server**
 ```
