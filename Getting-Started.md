@@ -28,15 +28,18 @@ mysql_secure_installation
 ```
 
 ## Download
+
 ```
 cd /var/www
-wget https://github.com/MrCrankHank/Betterprotect/releases/download/v1.0/betterprotect-production-24-6496b4e40906137da5a7395e8fcb742bee88798c.tar.gz
+wget <link-to-current-release>
 ```
+
+Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-production-52-d3bd3e5454ccee8531272e91c2da26663f4fbef9.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
 
 ## Extract
 ```
-gunzip betterprotect-production-23-0d88948013d762cf9b85853eeade471c762c3778.tar.gz
-tar -xvf betterprotect-production-23-0d88948013d762cf9b85853eeade471c762c3778.tar
+gunzip betterprotect-production-52-d3bd3e5454ccee8531272e91c2da26663f4fbef9.tar.gz
+tar -xvf betterprotect-production-52-d3bd3e5454ccee8531272e91c2da26663f4fbef9.tar
 ```
 
 ## Create database
