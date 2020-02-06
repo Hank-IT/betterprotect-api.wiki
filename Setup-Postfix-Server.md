@@ -40,9 +40,10 @@ adduser --shell /bin/bash --disabled-password betterprotect
 ```
 mkdir /opt/betterprotect-policy-service
 chown -R betterprotect:betterprotect /opt/betterprotect-policy-service
+wget <insert-link-to-betterprotect-policy-service>
+tar -xvf <betterprotect-policy-service>
 ```
-
-Used to store the Betterprotect Policy Server.
+https://github.com/MrCrankHank/Betterprotect-Policy-Service
 
 ## Configure sudo
 ```
