@@ -151,12 +151,6 @@ smtpd_data_restrictions =       reject_multi_recipient_bounce,
                                 reject_unauth_pipelining,
 ```
 
-```
-vi /etc/postfix/master.cf
-betterprotect-policy-server unix -        n       n       -       0       spawn
-      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-server/app/app.php
-```
-
 **Betterprotect Policy Service**
 ```
 /etc/postfix/master.cf
