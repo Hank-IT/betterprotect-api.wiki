@@ -10,19 +10,49 @@ The Betterprotect Policy Service requires PHP.
 mysql_secure_installation
 ```
 
-## Create database
+## Configure logging
+Betterprotect requires the mailserver to store all mail logs in a mysql database. The data is then fetched and parsed on user request.
+
+```
+vi /etc/rsyslog.d/mysql.conf
+$ModLoad ommysql
+mail.* :ommysql:localhost,Syslog,username,password
+
+systemctl restart rsyslog
+```
+
+## Configure database
 ```
 mysql -u root -p
 create database postfix;
 create user postfix@localhost identified by 'password';
 grant all on postfix.* to postfix@localhost;
+grant all on Syslog.* to postfix@localhost;
 flush privileges;
+```
+
+## Add user
+```
+adduser --shell /bin/bash --disabled-password betterprotect
+```
+
+## Create folder for policy service
+```
+mkdir /opt/betterprotect-policy-service
+chown -R betterprotect:betterprotect /opt/betterprotect-policy-service
+```
+
+Used to store the Betterprotect Policy Server.
+
+## Configure sudo
+```
+vi /etc/sudoers.d/betterprotect
+betterprotect ALL=(ALL) NOPASSWD: /usr/sbin/postqueue,/usr/sbin/postsuper
 ```
 
 ## Configure Postfix
 
-This describes the basic postfix setup needed for Betterprotect. This is not a complete configuration. Configure your postfix server to your needs and then insert the marked lines.
-
+This describes the basic postfix setup needed for Betterprotect. This is not a complete configuration. Configure your postfix server to your needs and then insert the marked lines. Especially read up on the Postfix restrictions. If you are unsure, just open an issue: https://github.com/MrCrankHank/Betterprotect/issues
 ```
 vi /etc/postfix/main.cf
 
@@ -119,14 +149,21 @@ smtpd_relay_restrictions =      permit_mynetworks,
 smtpd_data_restrictions =       reject_multi_recipient_bounce,
                                 reject_unauth_pipelining,
 ```
-**Betterprotect Policy Server**
+
+```
+vi /etc/postfix/master.cf
+betterprotect-policy-server unix -        n       n       -       0       spawn
+      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-server/app/app.php
+```
+
+**Betterprotect Policy Service**
 ```
 /etc/postfix/master.cf
 betterprotect-policy-server unix -        n       n       -       0       spawn
-      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-server/app.php
+      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-service/app.php
 ```
 
-Used for Betterprotects Whitelist/Blacklist feature.
+Used for Betterprotect's Whitelist/Blacklist feature.
 
 **relay_recipient_maps = mysql:/etc/postfix/mysql-relay-recipients.cf**
 ```
@@ -160,35 +197,5 @@ query = SELECT payload from transport_maps where domain = '%s' limit 1;
 Used by Postfix to determine the transport for emails.
 
 You can learn more about Postfix configuration here: http://www.postfix.org/postconf.5.html
-
-## Configure logging
-Betterprotect requires the mailserver to store all mail logs in a mysql database. The data is then fetched and parsed on user request.
-
-```
-vi /etc/rsyslog.d/mysql.conf
-$ModLoad ommysql
-mail.* :ommysql:localhost,Syslog,username,password
-
-systemctl restart rsyslog
-```
-
-## Add user
-```
-adduser --shell /bin/bash --disabled-password betterprotect
-```
-
-## Create Folder
-```
-mkdir /opt/betterprotect-policy-server
-chown -R betterprotect:betterprotect /opt/betterprotect-policy-server
-```
-
-Used to store the Betterprotect Policy Server.
-
-## Configure sudo
-```
-vi /etc/sudoers.d/betterprotect
-betterprotect ALL=(ALL) NOPASSWD: /usr/sbin/postqueue,/usr/sbin/postsuper
-```
 
 You can continue by adding your server to Betterprotect: https://github.com/MrCrankHank/Betterprotect/wiki/Add-Postfix-to-Betterprotect
