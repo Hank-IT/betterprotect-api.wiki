@@ -39,10 +39,11 @@ adduser --shell /bin/bash --disabled-password betterprotect
 ## Create folder for policy service
 ```
 mkdir /opt/betterprotect-policy-service
-chown -R betterprotect:betterprotect /opt/betterprotect-policy-service
 cd /opt/betterprotect-policy-service
 wget https://github.com/MrCrankHank/Betterprotect/releases/download/v1.2/betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
 tar -xvf betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
+rm betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
+chown -R betterprotect:betterprotect /opt/betterprotect-policy-service
 ```
 https://github.com/MrCrankHank/Betterprotect-Policy-Service
 
