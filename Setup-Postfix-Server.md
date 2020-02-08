@@ -40,8 +40,9 @@ adduser --shell /bin/bash --disabled-password betterprotect
 ```
 mkdir /opt/betterprotect-policy-service
 chown -R betterprotect:betterprotect /opt/betterprotect-policy-service
-wget <insert-link-to-betterprotect-policy-service>
-tar -xvf <betterprotect-policy-service>
+cd /opt/betterprotect-policy-service
+wget https://github.com/MrCrankHank/Betterprotect/releases/download/v1.2/betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
+tar -xvf betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
 ```
 https://github.com/MrCrankHank/Betterprotect-Policy-Service
 
