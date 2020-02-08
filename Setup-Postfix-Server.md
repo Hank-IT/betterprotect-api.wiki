@@ -157,7 +157,7 @@ smtpd_data_restrictions =       reject_multi_recipient_bounce,
 ```
 /etc/postfix/master.cf
 betterprotect-policy-server unix -        n       n       -       0       spawn
-      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-service/app.php
+      user=betterprotect argv=/usr/bin/php -q /opt/betterprotect-policy-service/app/app.php
 ```
 
 Used for Betterprotect's Whitelist/Blacklist feature.
