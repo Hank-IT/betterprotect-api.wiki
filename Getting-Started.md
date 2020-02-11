@@ -31,15 +31,15 @@ mysql_secure_installation
 
 ```
 cd /var/www
-wget <link-to-current-release>
+wget https://github.com/MrCrankHank/Betterprotect/releases/download/v.1.3/betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
 ```
 
-Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-production-52-d3bd3e5454ccee8531272e91c2da26663f4fbef9.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
+Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
 
 ## Extract
 ```
-gunzip betterprotect-production-52-d3bd3e5454ccee8531272e91c2da26663f4fbef9.tar.gz
-tar -xvf betterprotect-production-52-d3bd3e5454ccee8531272e91c2da26663f4fbef9.tar
+gunzip betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
+tar -xvf betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar
 ```
 
 ## Create database
