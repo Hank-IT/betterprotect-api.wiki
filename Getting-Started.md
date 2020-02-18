@@ -21,7 +21,7 @@ This guide will assume you are using Debian Buster. The instructions should be e
 apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql php7.3-opcache php7.3-readline php7.3-gd php7.3-mbstring php7.3-xml php7.3-ldap mariadb-server supervisor
 ```
 
-Note: If you are using Debian Stretch you will have to get your php7.1 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
+Note: If you are using Debian Stretch you will have to get your php7.3 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
 
 ## Secure MySQL/MariaDB
 ```
