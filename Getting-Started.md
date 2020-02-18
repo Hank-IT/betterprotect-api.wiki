@@ -10,6 +10,7 @@ We use Betterprotect on Debian Buster. It should run on any platform supporting 
   * php7.3-gd
   * php7.3-mbstring
   * php7.3-xml
+  * php7.3-ldap
  * MariaDB 10.1 or higher (MySQL should work as well)
  * Apache, Nginx or IIS (with Websocket Proxy support, e.g. proxy_wstunnel)
 
@@ -17,7 +18,7 @@ This guide will assume you are using Debian Buster. The instructions should be e
 
 ## Install dependencies
 ```
-apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql php7.3-opcache php7.3-readline php7.3-gd php7.3-mbstring php7.3-xml mariadb-server supervisor
+apt install apache2 libapache2-mod-php7.3 php7.3-curl php7.3-json php7.3-mysql php7.3-opcache php7.3-readline php7.3-gd php7.3-mbstring php7.3-xml php7.3-ldap mariadb-server supervisor
 ```
 
 Note: If you are using Debian Stretch you will have to get your php7.1 packages from a third party repository. For example: https://packages.sury.org/php/README.txt
@@ -31,15 +32,15 @@ mysql_secure_installation
 
 ```
 cd /var/www
-wget https://github.com/MrCrankHank/Betterprotect/releases/download/v.1.3/betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
+wget https://github.com/MrCrankHank/Betterprotect/releases/download/v.1.3/betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar.gz
 ```
 
-Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
+Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
 
 ## Extract
 ```
-gunzip betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar.gz
-tar -xvf betterprotect-policy-service-production-8-e441796c7ec3b5bab6d200a28d4318cd62e2f52e.tar
+gunzip betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar.gz
+tar -xvf betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar
 ```
 
 ## Create database
