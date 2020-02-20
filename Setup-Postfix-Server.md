@@ -193,6 +193,16 @@ query = SELECT payload from transport_maps where domain = '%s' limit 1;
 ```
 Used by Postfix to determine the transport for emails.
 
+**smtpd_milter_maps = mysql:/etc/postfix/mysql-milter-map.cf**
+```
+user = postfix
+password = securePassword
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT definition from milter_exceptions WHERE payload = '%s' ORDER BY priority LIMIT 1
+```
+Used by Postfix to determine milter overrides.
+
 You can learn more about Postfix configuration here: http://www.postfix.org/postconf.5.html
 
 You can continue by adding your server to Betterprotect: https://github.com/MrCrankHank/Betterprotect/wiki/Add-Postfix-to-Betterprotect
