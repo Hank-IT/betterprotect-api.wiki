@@ -32,15 +32,15 @@ mysql_secure_installation
 
 ```
 cd /var/www
-wget https://github.com/MrCrankHank/Betterprotect/releases/download/v.1.3/betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar.gz
+wget https://github.com/Hank-IT/Betterprotect/releases/download/v1.5/betterprotect-production-65-d9d353244d32a619b3ae2cc6ab0dca7e93d3eed5.tar.gz
 ```
 
-Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
+Checkout the releases tab on the repository to get the link to the current release. You want the one looking like this: "betterprotect-production-65-d9d353244d32a619b3ae2cc6ab0dca7e93d3eed5.tar.gz". This is a fully build release, including all dependencies. Checkout the build.xml for the necessary steps.
 
 ## Extract
 ```
-gunzip betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar.gz
-tar -xvf betterprotect-production-58-775bf2a6491022338796d503bcc8a905d2b5ced8.tar
+gunzip betterprotect-production-65-d9d353244d32a619b3ae2cc6ab0dca7e93d3eed5.tar.gz
+tar -xvf betterprotect-production-65-d9d353244d32a619b3ae2cc6ab0dca7e93d3eed5.tar
 ```
 
 ## Create database
