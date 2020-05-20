@@ -60,6 +60,7 @@ vi .env
 
 **2. Adjust the follow settings to your needs:**
 * APP_URL (Your server URL, optional)
+* APP_DOMAIN (Your App Domain, required)
 * DB_HOST (Your MySQL/MariaDB host)
 * DB_PORT (Your MySQL/MariaDB port)
 * DB_DATABASE (Your MySQL/MariaDB database)
@@ -75,7 +76,6 @@ vi .env
 ```
 cd /var/www/betterprotect
 php artisan key:generate
-php artisan jwt:secret
 ```
 
 ## Setup Apache
